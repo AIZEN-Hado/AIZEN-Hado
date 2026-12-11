@@ -262,8 +262,8 @@
       {
         "n": "CH.01",
         "label": "Portfolio",
-        "detail": "portfoliio-jet.vercel.app",
-        "url": "https://portfoliio-jet.vercel.app/"
+        "detail": "yashsinghchauhan.fizzmoth.dev",
+        "url": "https://yashsinghchauhan.fizzmoth.dev/"
       },
       {
         "n": "CH.02",
@@ -332,6 +332,28 @@
       "body": "Time and line counts are weak proxies for \"this feature is done\". Can syntax-tree changes, weighted by depth, spread and confidence, recognise a meaningful milestone without asking the developer?",
       "answer": "weighted milestone scoring over AST diffs",
       "instrument": "SemiGit"
+    }
+  ],
+  "live_demos": [
+    {
+      "name": "Fisherman",
+      "url": "https://fisherman.fizzmoth.dev/"
+    },
+    {
+      "name": "Everything",
+      "url": "https://everything.fizzmoth.dev/"
+    },
+    {
+      "name": "PolicyPilot AI (sign-in)",
+      "url": "https://policypilot.fizzmoth.dev/"
+    },
+    {
+      "name": "InterviewIQ",
+      "url": "https://interviewiq-vm8j.onrender.com/"
+    },
+    {
+      "name": "ClasslyAI",
+      "url": "https://classlyai-1.onrender.com/"
     }
   ]
 }
