@@ -26,6 +26,7 @@
   "intro": [
     "I'm an AI engineer. I work on the part of LLM systems that decides whether they hold up in production: **how models are adapted, how agents are evaluated, and how both run as dependable software.**",
     "Right now that means LoRA fine-tuning infrastructure for open-weight models, a statistical CI gate for LLM agents, and the Python and TypeScript services around them. I'm also exploring tool-using agents, and retrieval and reasoning over knowledge graphs.",
+    "Based in Pune, India. Vellore Institute of Technology, Bhopal graduate.",
     "One rule holds for every project here: *if a number was not measured, it is not shown.*"
   ],
   "projects": [

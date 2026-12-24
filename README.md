@@ -11,6 +11,8 @@ I'm an AI engineer. I work on the part of LLM systems that decides whether they 
 
 Right now that means LoRA fine-tuning infrastructure for open-weight models, a statistical CI gate for LLM agents, and the Python and TypeScript services around them. I'm also exploring tool-using agents, and retrieval and reasoning over knowledge graphs.
 
+Based in Pune, India. Vellore Institute of Technology, Bhopal graduate.
+
 One rule holds for every project here: *if a number was not measured, it is not shown.*
 
 <p align="center"><a href="https://github.com/AIZEN-Hado"><picture><source media="(prefers-reduced-motion: reduce) and (max-width: 1011px) and (prefers-color-scheme: dark)" srcset="assets/year-night-narrow-still.svg"><source media="(prefers-reduced-motion: reduce) and (max-width: 1011px)" srcset="assets/year-day-narrow-still.svg"><source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="assets/year-night-still.svg"><source media="(prefers-reduced-motion: reduce)" srcset="assets/year-day-still.svg"><source media="(max-width: 1011px) and (prefers-color-scheme: dark)" srcset="assets/year-night-narrow.svg"><source media="(max-width: 1011px)" srcset="assets/year-day-narrow.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/year-night.svg"><img src="assets/year-day.svg" width="100%" alt="465 contributions in the past year. A stream of sky lanterns rises from a boat on a lake, one for each of the 44 days with work. The 6 tied together are the longest streak. The biggest is 19 November, with 108."></picture></a></p>
