@@ -3,207 +3,37 @@
   "first": "Yashsingh",
   "last": "Chauhan",
   "handle": "AIZEN-Hado",
-  "kicker": "AI ENGINEER  ·  LLM SYSTEMS",
   "tagline": "Engineering intelligence that can be trained, tested, and trusted.",
   "tagline_lines": [
-    "Engineering intelligence that can be",
-    "trained, tested, and trusted."
+    "Engineering intelligence that",
+    "can be trained, tested, and trusted."
   ],
-  "focus": [
-    "FINE-TUNING INFRA",
-    "AGENT EVALUATION",
-    "FULL-STACK AI"
-  ],
-  "coords": "BHOPAL, IN  ·  23.26° N  77.41° E",
-  "bands": [
+  "hero_alt": "Yashsingh Chauhan. Engineering intelligence that can be trained, tested, and trusted. An animated illustration of someone fishing from a small boat on a quiet lake.",
+  "links": [
     {
-      "id": "identity",
-      "n": "01",
-      "title": [
-        "",
-        "Identity"
-      ],
-      "note": [
-        "SUBJECT  ·  AIZEN-HADO",
-        "AFFILIATION  ·  VIT"
-      ]
+      "label": "Portfolio",
+      "url": "https://yashsinghchauhan.fizzmoth.dev/"
     },
     {
-      "id": "exploring",
-      "n": "02",
-      "title": [
-        "Currently ",
-        "exploring"
-      ],
-      "note": [
-        "FOUR ACTIVE VECTORS",
-        "DERIVED FROM PUBLIC WORK"
-      ]
+      "label": "LinkedIn",
+      "url": "https://www.linkedin.com/in/yashsinghchauhan29"
     },
     {
-      "id": "arsenal",
-      "n": "03",
-      "title": [
-        "Engineering ",
-        "arsenal"
-      ],
-      "note": [
-        "TOOLS I HAVE SHIPPED WITH",
-        "NO PROFICIENCY BARS"
-      ]
-    },
-    {
-      "id": "work",
-      "n": "04",
-      "title": [
-        "Selected ",
-        "work"
-      ],
-      "note": [
-        "FOUR REPOSITORIES",
-        "SELECT A PANEL TO OPEN"
-      ]
-    },
-    {
-      "id": "telemetry",
-      "n": "05",
-      "title": [
-        "Development ",
-        "telemetry"
-      ],
-      "note": [
-        "SOURCE  ·  GITHUB GRAPHQL",
-        "REFRESH  ·  DAILY 03:17 UTC"
-      ]
-    },
-    {
-      "id": "frontier",
-      "n": "06",
-      "title": [
-        "The research ",
-        "frontier"
-      ],
-      "note": [
-        "OPEN QUESTIONS",
-        "LAB NOTES  ·  2026"
-      ]
-    },
-    {
-      "id": "contact",
-      "n": "07",
-      "title": [
-        "Establish ",
-        "connection"
-      ],
-      "note": [
-        "CHANNELS OPEN",
-        "RESPONSE  ·  ASYNC"
-      ]
+      "label": "Email",
+      "url": "mailto:yashchauhan2905@gmail.com"
     }
   ],
-  "vectors": [
-    {
-      "n": "V.01",
-      "title": [
-        "Agent",
-        "evaluation"
-      ],
-      "keys": "PASS^K  ·  MCNEMAR  ·  JUDGE CALIBRATION",
-      "art": "eval"
-    },
-    {
-      "n": "V.02",
-      "title": [
-        "Parameter-efficient",
-        "fine-tuning"
-      ],
-      "keys": "LORA  ·  SFT  ·  OPEN-WEIGHT MODELS",
-      "art": "lora"
-    },
-    {
-      "n": "V.03",
-      "title": [
-        "Tool-using",
-        "agents"
-      ],
-      "keys": "AGENT LOOPS  ·  MCP  ·  CLAUDE SKILLS",
-      "art": "agent"
-    },
-    {
-      "n": "V.04",
-      "title": [
-        "Retrieval &",
-        "graph reasoning"
-      ],
-      "keys": "RAG  ·  GRAPHRAG  ·  KNOWLEDGE GRAPHS",
-      "art": "graph"
-    }
-  ],
-  "stack": [
-    [
-      "AI / ML",
-      [
-        "PyTorch",
-        "Transformers",
-        "PEFT · LoRA",
-        "TRL",
-        "LiteLLM",
-        "scikit-learn"
-      ]
-    ],
-    [
-      "LANGUAGES",
-      [
-        "Python",
-        "TypeScript",
-        "JavaScript",
-        "Java",
-        "SQL"
-      ]
-    ],
-    [
-      "FRAMEWORKS",
-      [
-        "FastAPI",
-        "Next.js",
-        "React",
-        "Spring Boot",
-        "Express",
-        "React Native"
-      ]
-    ],
-    [
-      "INFRASTRUCTURE",
-      [
-        "PostgreSQL",
-        "Redis",
-        "MongoDB",
-        "SQLite",
-        "Docker",
-        "RunPod GPUs"
-      ]
-    ],
-    [
-      "TOOLING",
-      [
-        "OpenTelemetry",
-        "GitHub Actions",
-        "uv",
-        "Turborepo",
-        "pytest",
-        "Supabase"
-      ]
-    ]
+  "intro": [
+    "I'm an AI engineer. I work on the part of LLM systems that decides whether they hold up in production: **how models are adapted, how agents are evaluated, and how both run as dependable software.**",
+    "Right now that means LoRA fine-tuning infrastructure for open-weight models, a statistical CI gate for LLM agents, and the Python and TypeScript services around them. I'm also exploring tool-using agents, and retrieval and reasoning over knowledge graphs.",
+    "One rule holds for every project here: *if a number was not measured, it is not shown.*"
   ],
   "projects": [
     {
       "repo": "Fisherman",
       "name": "Fisherman",
       "line": "CI for LLM agents, gated by statistics instead of vibes",
-      "status": "v0.2.0  ·  MIT",
-      "stack": "PYTHON  ·  OPENTELEMETRY  ·  LITELLM  ·  SQLITE  ·  ACTIONS",
       "art": "fisherman",
-      "show": true,
       "about": "A regression harness for LLM agents. Every run is traced with OpenTelemetry and stored in SQLite; cases are checked by deterministic rules and an LLM judge; multi-turn rollouts run against simulated users with hidden goals, including adversarial personas fishing for the system prompt; a GitHub Action replays baseline against candidate and blocks the merge on a significant regression.",
       "why": "The verdict rests on McNemar's exact test alone, with the paired-bootstrap interval reported only as effect size, because gating on both would push the real false-block rate above α. The judges are tested too: scored against a human-labelled golden set (accuracy, Cohen's κ) before they are allowed to gate."
     },
@@ -211,127 +41,42 @@
       "repo": "SEMIgit",
       "name": "SemiGit",
       "line": "Semantic commits from AST-level diffs, local-first",
-      "status": "VS CODE EXTENSION",
-      "stack": "TYPESCRIPT  ·  TREE-SITTER  ·  SQLITE  ·  REACT 19  ·  TURBOREPO",
       "art": "semigit",
-      "show": true,
       "about": "A local-first VS Code extension that diffs code at the syntax-tree level as you work, scores whether a feature-sized milestone has been reached, and drafts a Conventional Commit from what actually changed. A Turborepo monorepo: a typed IPC contract, a local JSON-RPC service on SQLite, and a React 19 webview.",
       "why": "Fully offline by default, with a heuristic engine and no API keys. OpenAI, Anthropic, Gemini, DeepSeek or Ollama, and precise tree-sitter parsing, slot in behind clean interfaces, and keys stay in the OS keychain."
     },
     {
       "repo": "pseudoCV",
       "name": "pseudoCV",
-      "line": "A Claude plugin that tailors a one-page LaTeX resume to a JD",
-      "status": "CLAUDE PLUGIN + SKILL",
-      "stack": "CLAUDE SKILLS  ·  PYTHON  ·  LATEX  ·  GITHUB API",
+      "line": "A Claude plugin that fits your resume to a job, on one page",
       "art": "pseudocv",
-      "show": true,
       "about": "A Claude plugin and skill that reads a job description, checks your public repositories, and writes an ATS-ready one-page LaTeX resume from your real work, with an opt-in target resume and gap report that show what to build next.",
       "why": "It compiles the LaTeX and measures how full the page is, trimming or enriching until it fills exactly one page, without ever shrinking fonts or margins. It refuses to invent jobs, dates, grades or numbers."
     },
     {
       "repo": "CLASSLYAI",
       "name": "ClasslyAI",
-      "show": true,
       "line": "An AI-native learning platform and course marketplace",
-      "status": "FULL-STACK  ·  REACT 19 + EXPRESS",
-      "stack": "REACT  ·  EXPRESS  ·  MONGODB  ·  STRIPE  ·  TESSERACT OCR",
       "art": "classly",
       "about": "A learning management system and course marketplace for students, instructors and admins: course publishing, quizzes and analytics, Google sign-in, Stripe checkout with coupons and invoices, and AI tools for notes, quiz generation and answer checking.",
       "why": "The AI layer is provider-agnostic: one interface over OpenAI, Gemini and Anthropic written against their raw HTTP APIs, with no SDKs. Scanned or photographed answers are read with Tesseract OCR before an LLM grades them."
-    },
-    {
-      "repo": "fine-tune-lllm",
-      "name": "Savyis",
-      "line": "Multi-tenant SaaS for LoRA fine-tuning of open-weight models",
-      "status": "IN DEVELOPMENT  ·  BETA READINESS",
-      "stack": "NEXT.JS  ·  FASTAPI  ·  POSTGRES  ·  PEFT / TRL  ·  RUNPOD",
-      "art": "savyis",
-      "show": false,
-      "private": true,
-      "about": "Supervised LoRA fine-tuning of approved open-weight text models, built as a real multi-tenant product: dataset upload and line-level validation, a job control plane with leases, retries, budgets and cancellation, GPU workers on RunPod, and an artifact registry with signed export.",
-      "why": "Built in vertical slices behind 48 recorded architecture decisions. The trainer has completed a real LoRA run on an RTX 3090 with the adapter reloaded and verified, and the README says plainly what has not run yet. Nothing in the repository fakes training progress or metrics."
     }
   ],
-  "contact": {
-    "headline": [
-      "Open to AI engineering roles",
-      "and research collaborations."
-    ],
-    "channels": [
-      {
-        "n": "CH.01",
-        "label": "Portfolio",
-        "detail": "yashsinghchauhan.fizzmoth.dev",
-        "url": "https://yashsinghchauhan.fizzmoth.dev/"
-      },
-      {
-        "n": "CH.02",
-        "label": "LinkedIn",
-        "detail": "in/yashsinghchauhan29",
-        "url": "https://www.linkedin.com/in/yashsinghchauhan29"
-      },
-      {
-        "n": "CH.03",
-        "label": "Email",
-        "detail": "yashchauhan2905@gmail.com",
-        "url": "mailto:yashchauhan2905@gmail.com"
-      }
-    ]
-  },
   "also": [
     {
       "name": "Offline UPI Mesh",
       "repo": "Offline_upi",
-      "note": "RSA + AES-GCM payments relayed over a gossip mesh, idempotent settlement"
+      "note": "RSA and AES-GCM payments relayed over a gossip mesh, with idempotent settlement"
     },
     {
       "name": "SentnelOps",
       "repo": "SentnelOps_Assignment",
-      "note": "rules plus Isolation Forest anomaly detection"
+      "note": "anomaly detection with rules plus an Isolation Forest"
     },
     {
       "name": "InterviewIQ",
       "repo": "3.interviewIQ",
-      "note": "AI interview platform"
-    }
-  ],
-  "identity": {
-    "lead": "I work on the layer that decides whether an LLM system survives contact with production:",
-    "bold": "how models are adapted, how agents are evaluated, and how both run as dependable software.",
-    "tail": "Right now that means LoRA fine-tuning infrastructure for open-weight models, a statistical CI gate for LLM agents, and the Python and TypeScript services around them.",
-    "rule_lead": "Working rule across every project below:",
-    "rule": "if a number was not measured, it is not shown.",
-    "meta": "BHOPAL, INDIA  ·  VELLORE INSTITUTE OF TECHNOLOGY  ·  OPEN TO AI ENGINEERING ROLES"
-  },
-  "frontier": [
-    {
-      "q": "Q.01",
-      "title": "Regression, or noise?",
-      "body": "An agent changes: a prompt edit, a model version, a tool schema, a refactored loop. Its outputs are stochastic and multi-turn, so one run proves nothing either way. Which differences are real, and which layer caused them?",
-      "answer": "pass^k sampling, McNemar's exact test as a merge gate, trajectory diffs to locate the change",
-      "instrument": "Fisherman"
-    },
-    {
-      "q": "Q.02",
-      "title": "When is a judge allowed to judge?",
-      "body": "LLM-as-judge is cheap and scales, but a lenient judge quietly lets regressions through. How much agreement with human labels is enough before a judge may block a merge, and which deterministic checks must sit underneath it?",
-      "answer": "calibrate against a golden set (κ, FPR, FNR), back the judge with rule assertions",
-      "instrument": "Fisherman"
-    },
-    {
-      "q": "Q.03",
-      "title": "What does an adapter actually learn?",
-      "body": "LoRA trains a low-rank update on a frozen model. Separating a genuine domain gain from memorised formatting needs base and adapter evaluated on the same held-out examples, with provenance for both.",
-      "answer": "base-versus-adapter evaluation on held-out data, verified artifacts only",
-      "instrument": "fine-tuning platform (private, in development)"
-    },
-    {
-      "q": "Q.04",
-      "title": "Can structure define a unit of work?",
-      "body": "Time and line counts are weak proxies for \"this feature is done\". Can syntax-tree changes, weighted by depth, spread and confidence, recognise a meaningful milestone without asking the developer?",
-      "answer": "weighted milestone scoring over AST diffs",
-      "instrument": "SemiGit"
+      "note": "an AI interview platform"
     }
   ],
   "live_demos": [
@@ -355,5 +100,84 @@
       "name": "ClasslyAI",
       "url": "https://classlyai-1.onrender.com/"
     }
-  ]
+  ],
+  "stack": [
+    [
+      "AI and ML",
+      [
+        "PyTorch",
+        "Transformers",
+        "PEFT / LoRA",
+        "TRL",
+        "LiteLLM",
+        "scikit-learn"
+      ]
+    ],
+    [
+      "Languages",
+      [
+        "Python",
+        "TypeScript",
+        "JavaScript",
+        "Java",
+        "SQL"
+      ]
+    ],
+    [
+      "Frameworks",
+      [
+        "FastAPI",
+        "Next.js",
+        "React",
+        "Spring Boot",
+        "Express",
+        "React Native"
+      ]
+    ],
+    [
+      "Infrastructure",
+      [
+        "PostgreSQL",
+        "Redis",
+        "MongoDB",
+        "SQLite",
+        "Docker",
+        "RunPod GPUs"
+      ]
+    ],
+    [
+      "Tooling",
+      [
+        "OpenTelemetry",
+        "GitHub Actions",
+        "uv",
+        "Turborepo",
+        "pytest",
+        "Supabase"
+      ]
+    ]
+  ],
+  "questions": [
+    {
+      "title": "Regression, or noise?",
+      "body": "An agent changes: a prompt edit, a model version, a tool schema, a refactored loop. Its outputs are stochastic and multi-turn, so one run proves nothing either way. Which differences are real, and which layer caused them?",
+      "answer": "Pass^k sampling, McNemar's exact test as a merge gate, trajectory diffs to locate the change."
+    },
+    {
+      "title": "When is a judge allowed to judge?",
+      "body": "LLM-as-judge is cheap and scales, but a lenient judge quietly lets regressions through. How much agreement with human labels is enough before a judge may block a merge, and which deterministic checks must sit underneath it?",
+      "answer": "Calibrate against a golden set (κ, FPR, FNR), back the judge with rule assertions."
+    },
+    {
+      "title": "What does an adapter actually learn?",
+      "body": "LoRA trains a low-rank update on a frozen model. Separating a genuine domain gain from memorised formatting needs base and adapter evaluated on the same held-out examples, with provenance for both.",
+      "answer": "Base-versus-adapter evaluation on held-out data, verified artifacts only."
+    },
+    {
+      "title": "Can structure define a unit of work?",
+      "body": "Time and line counts are weak proxies for \"this feature is done\". Can syntax-tree changes, weighted by depth, spread and confidence, recognise a meaningful milestone without asking the developer?",
+      "answer": "Weighted milestone scoring over AST diffs."
+    }
+  ],
+  "closing": "Open to AI engineering roles and research collaborations."
 }
