@@ -55,7 +55,7 @@ def ridge(seed, W, base, amp, step=70):
     return pts
 
 
-def lake(doc, p, night, hz, sun, amps, top, seed=3, plain=False, quiet=()):
+def lake(doc, p, night, hz, sun, amps, top, seed=3, plain=False, quiet=(), clouds=None):
     """Sky, sun or moon, clouds, hills, water and reflections. `top` = lowest y used by the title."""
     W, H = doc.w, doc.h
     sx, sy, sr = sun
@@ -84,7 +84,7 @@ def lake(doc, p, night, hz, sun, amps, top, seed=3, plain=False, quiet=()):
 
     # flat, layered clouds
     doc.anim("cloud", "from{transform:translateX(-46px)}to{transform:translateX(46px)}", "animation:$ 38s ease-in-out infinite alternate")
-    for i, (fx, fy, s) in enumerate(((.5, .12, .7), (.95, .2, .7), (.1, .52, .6)) if plain else ((.13, .1, .8), (.93, .6, .8), (.27, .7, .72), (.62, .09, .6))):
+    for i, (fx, fy, s) in enumerate(((.5, .12, .7), (.95, .2, .7), (.1, .52, .6)) if plain else clouds or ((.13, .1, .8), (.93, .6, .8), (.27, .7, .72), (.62, .09, .6))):
         x, y = fx * W, fy * hz
         k = s * (1 if W > 900 else .8)
         doc.add(f'<g class="cloud" style="animation-delay:-{i * 11}s"><g transform="translate({f(x)} {f(y)}) scale({k})" fill="{p["cloud"]}" '
@@ -158,6 +158,9 @@ def water(doc, p, night, hz, sun, seed, plain=False, quiet=()):
     n = 0 if plain else int((H - hz) / 15)
     for i in range(n):
         k = i / n
+        gy = hz + 8 + i * 14.5
+        if any(a < sx < c and b < gy < d for a, b, c, d in quiet):
+            break
         w = (sr * 1.7) * (1 - .25 * k) * r.uniform(.55, 1.05)
         doc.add(f'<rect class="glint" style="animation-delay:-{i * .63 % 5:.2f}s" x="{f(sx - w / 2 + r.uniform(-14, 14))}" y="{f(hz + 8 + i * 14.5)}" width="{f(w)}" '
                 f'height="{f(3.2 + 2.4 * k)}" rx="3" fill="{p["orb"]}" opacity=".85"/>')
@@ -339,103 +342,302 @@ def lantern(p, x, y, s, delay):
             f'<path d="M-13 -30H13M-14 -14H14" stroke="#D98B4A" stroke-width="1.8"/><path d="M-20 1H20L15 9H-15Z" fill="{p["boat"]}"/></g></g>')
 
 
-def mountain(doc, p, cx, base, half, h, seed):
-    """One soft peak with a lit side, a shaded side, and snow once it is tall enough."""
-    r = random.Random(seed)
-    lit, dark = p["peaks"]
-    lean = r.uniform(-.1, .1) * half
-    foot, prof = doc.gradient([(0, lit, 1), (1, mix(lit, p["sky"][2], .55), 1)]), ((1, 0), (.8, .1), (.56, .34), (.36, .62), (.17, .87), (.05, .985))
-    jig = [r.uniform(-.03, .03) for _ in range(12)]
-    left = [(cx - half * a + lean * b, base - h * (b + (jig[i] if 0 < i < 5 else 0))) for i, (a, b) in enumerate(prof)]
-    right = [(cx + half * a + lean * b, base - h * (b + (jig[i + 6] if 0 < i < 5 else 0))) for i, (a, b) in enumerate(prof)][::-1]
-    top = (cx + lean, base - h)
-    out = f'<path d="{curve(left + [top] + right)}Z" fill="{foot}"/>'
-    if h > 26:
-        ridge = [top, (cx + lean - .05 * half, base - h * .8), (cx + lean + .08 * half, base - h * .58), (cx - .05 * half, base - h * .34), (cx + .1 * half, base)]
-        tail = curve([right[-1]] + right[-2::-1] + [top])
-        out += f'<path d="{curve(ridge)}L{tail[1:]}Z" fill="{doc.gradient([(0, dark, 1), (1, mix(dark, p["sky"][2], .4), 1)])}"/>'
-    if h > 90:
-        a, b = left[4], right[1]
-        out += (f'<path d="{curve([a, left[5], top, right[0], b])}L{f(cx + lean + half * .09)} {f(b[1] - h * .035)}L{f(cx + lean + half * .03)} {f(b[1] + h * .05)}'
-                f'L{f(cx + lean - half * .05)} {f(b[1] - h * .02)}L{f(cx + lean - half * .1)} {f(b[1] + h * .04)}Z" fill="{p["snow"]}"/>')
-    return out
+DUSK = dict(NIGHT, ink="#FFF8EC", sky=("#3B5882", "#857FAB", "#F4B79B"), orb="#FFE2B0", halo="#FFD9A0", cloud="#F6CFC6",
+            hills=("#9A8DB0", "#75739D", "#505C86", "#303F66"), water=("#DDA59C", "#6E7199", "#2B4166"), glint="#FFE0B4",
+            boat="#1B2A48", boat2="#3A4C74", person="#1B2A48", cloth="#E58F7C", straw="#F0CF93", skin="#B97F62",
+            reed="#1B2A48", reed2="#2A3B60", leaf="#33527A", leaf2="#4C7A92", lily="#3B6480")
+
+
+def sky_lanterns(doc):
+    """Define the paper sky lantern once (amber, and rose for the streak); every day of work then reuses it."""
+    for name, glow, top, mid, low in (("amber", "#FFC067", "#E9824C", "#FFB45E", "#FFF1BF"), ("rose", "#FF93A6", "#C65880", "#F78FA2", "#FFE6DC")):
+        doc.defs.append(
+            f'<radialGradient id="{name}-g"><stop offset=".12" stop-color="{glow}" stop-opacity=".6"/><stop offset=".5" stop-color="{glow}" stop-opacity=".17"/><stop offset="1" stop-color="{glow}" stop-opacity="0"/></radialGradient>'
+            f'<linearGradient id="{name}-b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{top}"/><stop offset=".55" stop-color="{mid}"/><stop offset="1" stop-color="{low}"/></linearGradient>'
+            f'<g id="{name}"><circle cy="-4" r="54" fill="url(#{name}-g)"/><path d="M-12 17C-19 0 -19 -23 -10 -29Q0 -34 10 -29C19 -23 19 0 12 17Q0 21 -12 17Z" fill="url(#{name}-b)"/>'
+            f'<path d="M-4 18C-8 2 -7 -20 -3 -31M4 18C8 2 7 -20 3 -31" stroke="{top}" stroke-width="1" opacity=".45"/><ellipse cy="17.5" rx="11.5" ry="3" fill="{top}"/><ellipse cy="16" rx="5" ry="3.4" fill="#FFFBE6"/></g>')
+
+
+def releaser(doc, p, night, x, y, s):
+    """The fisherman has put the rod down and is letting a lantern go."""
+    bob(doc, "bob", 3.2, 1.1, 4.5)
+    shade = mix(p["cloth"], p["boat"], .25)
+    doc.add(f'<g transform="translate({x} {y}) scale({s})"><ellipse cx="4" cy="38" rx="112" ry="9" fill="{p["boat"]}" opacity=".3"/><g class="bob">'
+            f'<path d="M12 -44C20 -58 26 -74 27 -90" stroke="{shade}" stroke-width="10" stroke-linecap="round"/><circle cx="27" cy="-94" r="5" fill="{p["skin"]}"/>'
+            f'<path d="M4 6C10 -16 34 -20 52 -8L50 8Z" fill="{p["boat2"]}"/><path d="M0 -60h12v14h-12z" fill="{mix(p["skin"], p["boat"], .2)}"/>'
+            f'<path d="M-10 6C-20 -10 -20 -36 -8 -48C2 -55 18 -54 24 -43C30 -26 28 -10 26 6Z" fill="{p["cloth"]}"/><path d="M-10 6C-20 -10 -20 -36 -8 -48C-10 -30 -6 -10 4 6Z" fill="{shade}"/>'
+            f'<circle cx="7" cy="-70" r="13" fill="{p["skin"]}"/><path d="M-7 -72C-8 -62 -5 -58 0 -58C2 -64 1 -70 5 -76Z" fill="{p["person"]}"/>'
+            f'<g transform="rotate(-10 7 -76)"><path d="M-7 -78C-6 -94 19 -95 22 -79Z" fill="{p["straw"]}"/><path d="M-20 -74C-9 -83 25 -84 37 -76C25 -73 -7 -71 -20 -74Z" fill="{p["straw"]}"/><path d="M-7 -78C3 -81 13 -81 22 -79" stroke="{p["accent"]}" stroke-width="3"/></g>'
+            f'<path d="M16 -42C30 -54 40 -70 45 -88" stroke="{p["cloth"]}" stroke-width="10" stroke-linecap="round"/><circle cx="46" cy="-92" r="5" fill="{p["skin"]}"/>'
+            f'<path d="M-108 -14C-92 26 -72 36 -44 37H52C84 36 104 18 118 -20C78 0 40 4 0 4C-40 4 -76 0 -108 -14Z" fill="{p["boat"]}"/>'
+            f'<path d="M-98 -4C-60 14 60 16 108 -8" stroke="{p["boat2"]}" stroke-width="5" stroke-linecap="round"/></g></g>')
+
+
+def along(pts, u):
+    """Point and unit normal at u (0 to 1) on a Catmull-Rom curve through pts."""
+    n = len(pts) - 1
+    i = min(n - 1, int(u * n))
+    k = u * n - i
+    q = [pts[max(0, min(n, j))] for j in (i - 1, i, i + 1, i + 2)]
+
+    def axis(c):
+        a, b, cc, d = (v[c] for v in q)
+        return (.5 * (2 * b + (cc - a) * k + (2 * a - 5 * b + 4 * cc - d) * k * k + (3 * b - a - 3 * cc + d) * k ** 3),
+                .5 * ((cc - a) + 2 * (2 * a - 5 * b + 4 * cc - d) * k + 3 * (3 * b - a - 3 * cc + d) * k * k))
+    (x, dx), (y, dy) = axis(0), axis(1)
+    m = math.hypot(dx, dy) or 1
+    return x, y, -dy / m, dx / m
 
 
 def year(t, night, narrow):
-    """Each month is a mountain as tall as its contributions; every lantern is a day of the longest streak."""
-    p, s, months = pal(night), t["summary"], t["months"]                          # months = [(first day, contributions)]
-    best = max(months, key=lambda m: m[1])
-    day = "day" if s["streak"] == 1 else "days"
-    alt = (f'{s["total"]:,} contributions in the past year, across {s["active"]} days. Busiest month: {best[0]:%B}, with {best[1]:,}. '
-           f'Longest streak: {s["streak"]} {day} in a row. Drawn as a mountain range beside a lake, one mountain a month.')
+    """A lantern festival. Each day with work is one lantern let go from the boat; the longest streak is tied together."""
+    p, s = NIGHT if night else DUSK, t["summary"]
+    run_from, run_to = s["run"]
+    days = [(d, n, run_from <= d <= run_to) for d, n, _ in t["days"] if n][::-1]     # newest first: it has just left the boat
+    count = len(days)
+    best = max(days, key=lambda d: d[1])
+    when = datetime.date.fromisoformat(best[0])
+    one = s["streak"] == 1
+    alt = (f'{s["total"]:,} contributions in the past year. A stream of sky lanterns rises from a boat on a lake, one for each of the {count} days with work. '
+           f'The {s["streak"]} tied together are the longest streak. The biggest is {when:%-d %B}, with {best[1]}.')
     if narrow:
-        W, H, shore, tall, x0, x1, sun = 600, 800, 490, 176, 46, 554, (128, 356, 34)
+        W, H, hz = 600, 1040, 690
+        path = [(330, 716), (440, 640), (500, 560), (400, 490), (210, 460), (120, 380), (240, 306), (420, 290), (520, 220), (556, 120)]
+        spread, near, far, boat = 74, 1.16, .36, (250, 806, .92)
     else:
-        W, H, shore, tall, x0, x1, sun = 1200, 610, 400, 196, 92, 1108, (420, 268, 40)
-    tx, n = (36 if narrow else 58), max(1, s["streak"])
-    beside = not narrow and n <= 8                                               # room for the words next to the lanterns
-    per = n if n <= (9 if narrow else 20) else math.ceil(n / math.ceil(n / (12 if narrow else 24)))
-    lines = math.ceil(n / per)
-    ly = shore + (110 if narrow else 112)
-    gap = min(76, (W - 2 * tx - 30) / per)
-    scale = min(1.12, gap / 50) / (1 if lines < 3 else 1.3)
-    foot = ly + (lines - 1) * 52 * scale                                         # the lowest row of lanterns
-    if not beside:
-        H = max(H, round(foot + 178))                                            # grow, so a long streak never hides its caption
-    quiet = [(0, shore + 4, W, shore + 46), (400, shore + 50, 1000, H - 40) if beside else (0, foot + 30, 620, H)]
+        W, H, hz = 1200, 720, 470
+        path = [(372, 492), (500, 470), (640, 420), (800, 400), (930, 420), (1050, 360), (1040, 260), (900, 210), (800, 150), (900, 80), (1090, 62)]
+        spread, near, far, boat = 84, 1.2, .4, (270, 584, 1)
     doc = Doc(W, H, alt)
-    lake(doc, p, night, shore, sun, (0, 0, 0, 0), 240 if not narrow else 330, seed=11, plain=True, quiet=quiet)
+    lake(doc, p, night, hz, (W * .15, hz - 16, 34), (84, 62, 40, 20) if not narrow else (76, 56, 36, 18), 250, seed=6,
+         quiet=[(0, hz + 170, W, H)] if narrow else [(500, hz + 84, W, H)], clouds=((.46, .1, .6), (.95, .4, .7), (.3, .64, .7)))
+    sky_lanterns(doc)
 
-    step = (x1 - x0) / (len(months) - 1)
-    order = sorted(range(len(months)), key=lambda i: -months[i][1])                # tall ones stand at the back
-    height = [9 + tall * m[1] / max(1, best[1]) for m in months]
-    peaks = "".join(mountain(doc, p, x0 + i * step, shore + 2, step * (.92 if height[i] < 40 else 1.18), height[i], i * 7 + 2) for i in order)
-    clip = doc.uid()
-    doc.defs.append(f'<clipPath id="{clip}"><rect y="{shore}" width="{W}" height="{H - shore}"/></clipPath><g id="range">{peaks}</g>')
-    doc.add(f'<g clip-path="url(#{clip})"><use href="#range" transform="translate(0 {f(shore * 1.45)}) scale(1 -.45)" opacity=".28"/></g>')
-    base = mix(p["peaks"][1], p["sky"][2], .3)
-    doc.add(f'<path d="{curve(ridge(5, W, shore, 16))}V{shore + 2}H-80Z" fill="{mix(p["peaks"][0], p["sky"][2], .45)}"/><use href="#range"/>'
-            f'<rect y="{shore - 3}" width="{W}" height="5" fill="{base}"/>')
+    # place the stream, then let neighbours push apart so that every day stays visible
+    r = random.Random(12)
+    crowd = min(1, math.sqrt(46 / count))
+    items = []
+    for i, (iso, n, tied) in enumerate(days):
+        u = (i + .5) / count
+        x, y, nx, ny = along(path, u ** .92)
+        off = (0 if tied else r.choice((-1, 1)) * r.uniform(.15, 1)) * spread * (1 - .55 * u)
+        size = (near + (far - near) * u ** .8) * (.62 + .62 * math.sqrt(n / best[1])) * max(.5, crowd)
+        x, y = x + nx * off, y + ny * off
+        items.append([x, y, size, tied, x, y])
+    floor = hz + (26 if narrow else 6)
+    for _ in range(160):
+        for i in range(count):
+            for j in range(i + 1, count):
+                a, b = items[i], items[j]
+                dx, dy = b[0] - a[0], b[1] - a[1]
+                want = 27 * (a[2] + b[2])
+                gap = math.hypot(dx, dy * .82) or .01
+                if gap < want:
+                    push = (want - gap) / gap * .24
+                    a[0] -= dx * push
+                    a[1] -= dy * push
+                    b[0] += dx * push
+                    b[1] += dy * push
+        for a in items:
+            a[0] += (a[4] - a[0]) * .012
+            a[1] += (a[5] - a[1]) * .012
+            a[0] = max(26, min(W - 30, a[0]))
+            a[1] = max(38, min(floor, a[1]))
+            tw, th = (470, 250) if narrow else (690, 224)               # keep clear of the title
+            if a[0] < tw and a[1] < th:
+                if tw - a[0] < th - a[1]:
+                    a[0] += (tw - a[0]) * .5
+                else:
+                    a[1] += (th - a[1]) * .5
 
-    # months along the shore
-    size = 23
-    for i, (first, _) in enumerate(months):
-        if not narrow or (len(months) - 1 - i) % 2 == 0:
-            doc.add(doc.text(first.strftime("%b"), x0 + i * step, shore + 34, size, "bold", p["ink"], "middle"))
+    # their light on the water
+    for x, y, size, tied, *_ in items:
+        ry = hz + 14 + (hz - y) * (.5 if not narrow else .22)
+        if ry < hz + (150 if narrow else 84) and y < hz - 10:
+            doc.add(f'<ellipse cx="{f(x)}" cy="{f(ry)}" rx="{f(9 * size + 3)}" ry="2" fill="{"#FF9DAE" if tied else "#FFC87A"}" opacity=".42"/>')
+    doc.anim("sway", "from{transform:translateY(3px) rotate(-3.4deg)}to{transform:translateY(-5px) rotate(3.4deg)}", "transform-origin:0 0;animation:$ 5.5s ease-in-out infinite alternate")
+    doc.anim("lift", "from{transform:translateY(3px)}to{transform:translateY(-5px)}", "animation:$ 7s ease-in-out infinite alternate")
+    order = sorted(range(count), key=lambda i: items[i][2])
+    for i in order:
+        x, y, size, tied, *_ = items[i]
+        if not tied:
+            doc.add(f'<g transform="translate({f(x)} {f(y)}) scale({size:.2f})"><use href="#amber" class="sway" style="animation-delay:-{i * 1.37 % 11:.1f}s"/></g>')
+    knots = [a for a in items if a[3]]
+    if knots:
+        string = "".join((f"M{f(a[0])} {f(a[1] + 17 * a[2])}" if not k else "") +
+                         (f"Q{f((a[0] + b[0]) / 2)} {f(max(a[1] + 17 * a[2], b[1] + 17 * b[2]) + 15 * max(a[2], .5))} {f(b[0])} {f(b[1] + 17 * b[2])}")
+                         for k, (a, b) in enumerate(zip(knots, knots[1:])))
+        doc.add(f'<g class="lift"><path d="{string}" stroke="#FFE6DC" stroke-width="2.2" stroke-linecap="round" opacity=".9"/>' if string else '<g class="lift">',
+                "".join(f'<use href="#rose" transform="translate({f(a[0])} {f(a[1])}) scale({a[2]:.2f})"/>' for a in knots), "</g>")
 
-    # a flag on the summit
-    i = months.index(best)
-    left_side = i >= len(months) / 2
-    fx = x0 + i * step + random.Random(i * 7 + 2).uniform(-.1, .1) * step * 1.18
-    fy = shore + 2 - height[i]
-    doc.anim("flag", "from{transform:skewY(-7deg)}to{transform:skewY(9deg)}", "transform-origin:0 0;animation:$ 2.6s ease-in-out infinite alternate")
-    doc.add(f'<g transform="translate({f(fx)} {f(fy)})"><path d="M0 4V-42" stroke="{p["ink"]}" stroke-width="3" stroke-linecap="round"/><path class="flag" d="M1 -42L{"-" if left_side else ""}30 -32L1 -22Z" fill="{p["accent"]}"/></g>')
-    side, dx = ("end", -42) if left_side else ("start", 42)
-    doc.add(doc.text(f"{best[1]:,} in {best[0]:%B}", fx + dx, fy - 26, 28, "bold", p["ink"], side), doc.text("my busiest month", fx + dx, fy + 5, 24, "body", p["ink"], side))
+    # one more, always just leaving
+    trail = "M" + "L".join(f"{f(q[0])} {f(q[1])}" for q in (along(path, k / 40) for k in range(41)))
+    doc.add(f'<g class="fx"><animateMotion dur="46s" repeatCount="indefinite" path="{trail}"/><g><animateTransform attributeName="transform" type="scale" values=".95;.6;.22" dur="46s" repeatCount="indefinite"/>'
+            f'<use href="#amber"><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.05;.85;1" dur="46s" repeatCount="indefinite"/></use></g></g>')
+    releaser(doc, p, night, *boat)
 
-    # the total, in the open sky
-    doc.add(doc.text(f'{s["total"]:,}', tx, 116 if narrow else 122, 108, "title", p["ink"]))
-    if narrow:
-        doc.add(doc.text("contributions in the past year,", tx, 162, 28, "body", p["ink"]), doc.text(f'across {s["active"]} days', tx, 200, 28, "body", p["ink"]))
-    else:
-        doc.add(doc.text(f'contributions in the past year, across {s["active"]} days', tx, 176, 28, "body", p["ink"]))
-
-    # one lantern per day of the longest streak
-    bob(doc, "bob", 3.2, 1.6, 3.4)
-    r = random.Random(3)
-    left = tx + 24
-    for k in range(n):
-        row, col = divmod(k, per)
-        doc.add(lantern(p, left + col * gap + (row % 2) * gap * .4, ly + row * 52 * scale + r.uniform(-7, 7), scale, k * .7 % 7))
-    big, small = f'{s["streak"]} {day} in a row', "My longest streak, one lantern for each day"
-    if not beside:
-        cy = H - 92
-        doc.add(doc.text(big, tx, cy, 42, "title", p["ink"]), doc.text(small, tx, cy + 40, 26, "body", p["ink"]))
-    else:
-        cx = left + per * gap + 14
-        doc.add(doc.text(big, cx, ly - 2, 44, "title", p["ink"]), doc.text(small, cx, ly + 36, 26, "body", p["ink"]))
+    # words
+    tx = 36 if narrow else 58
+    doc.add(doc.text(f'{s["total"]:,}', tx, 122, 112, "title", p["ink"]), doc.text("contributions in the past year", tx, 176, 29, "body", p["ink"]))
+    size = 26
+    rows = [("amber", 1, f"{count} lanterns, one per active day" if narrow else f"{count} lanterns, one for each day I built something"),
+            ("rose", 2, "1 day is my longest streak" if one else f'{s["streak"]} tied together, my longest streak'),
+            ("amber", 1.5, f"The biggest: {best[1]} on {when:%-d %B}")]
+    lx, ly, lead = (36, H - 118, 44) if narrow else (552, hz + 126, 48)
+    for i, (kind, form, line) in enumerate(rows):
+        y = ly + i * lead
+        if form == 2:
+            doc.add(f'<path d="M{lx + 10} {y - 2}Q{lx + 20} {y + 9} {lx + 32} {y - 2}" stroke="#FFE6DC" stroke-width="2"/><use href="#rose" transform="translate({lx + 9} {y - 10}) scale(.42)"/><use href="#rose" transform="translate({lx + 33} {y - 10}) scale(.42)"/>')
+        else:
+            doc.add(f'<use href="#{kind}" transform="translate({lx + 21} {y - 9}) scale({.46 * form:.2f})"/>')
+        doc.add(doc.text(line, lx + 62, y, size, "bold", p["ink"]))
     if not narrow:
-        lotus(doc, p, 1136, 572, .78)
+        reeds(doc, p, -4, 736, 8, .8, 4)
+        lotus(doc, p, 452, 690, .7)
+    return doc
+
+
+# ------------------------------------------------------------------------------------------------- the koi pond
+KOI = {                                                             # body, patches
+    "Python": ("#E9704A", "#FFF3E2"), "JavaScript": ("#F4BE4F", "#FFF7DF"), "TypeScript": ("#FBF4EA", "#E9704A"), "Java": ("#B63F45", "#F6C9B8"),
+    "Notebooks": ("#F0A3B4", "#FFF1F0"), "HTML": ("#8C86C9", "#ECE9FF"), "Svelte": ("#F6E7DC", "#D4567F"), "Rust": ("#7A4B3A", "#F2B06B")}
+
+
+def koi(c, patch, seed):
+    """One koi from above, nose along +x, about 120 long."""
+    r = random.Random(seed)
+    a, b, c0 = r.uniform(16, 24), r.uniform(-16, -8), r.uniform(-3, 3)
+    spots = (f'<path d="{curve([(a + 13, c0), (a + 5, c0 - 9), (a - 8, c0 - 7), (a - 13, c0 + 1), (a - 5, c0 + 8), (a + 7, c0 + 7)], True)}" fill="{patch}"/>'
+             f'<path d="{curve([(b + 11, -c0), (b + 2, -c0 - 6), (b - 9, -c0 - 3), (b - 11, -c0 + 3), (b, -c0 + 6)], True)}" fill="{patch}"/>')
+    return (f'<path class="fin" d="M17 -12C14 -27 1 -32 -8 -29C0 -22 3 -15 6 -12ZM17 12C14 27 1 32 -8 29C0 22 3 15 6 12Z" fill="{c}" opacity=".7"/>'
+            f'<path class="wag" style="animation-delay:-{r.uniform(0, 2):.1f}s" d="M-36 0C-54 -3 -64 -15 -78 -14C-70 -5 -70 5 -78 14C-64 15 -54 3 -36 0Z" fill="{c}" opacity=".85"/>'
+            f'<path d="M46 0C41 -13 20 -17 -4 -13C-24 -10 -37 -4 -46 0C-37 4 -24 10 -4 13C20 17 41 13 46 0Z" fill="{c}"/>{spots}'
+            f'<path d="M4 0H-36" stroke="{mix(c, "#15383F", .35)}" stroke-width="1.8" stroke-linecap="round" opacity=".35"/><circle cx="36" cy="-7" r="2.3" fill="#1B2A33"/><circle cx="36" cy="7" r="2.3" fill="#1B2A33"/>')
+
+
+def pad(p, x, y, r0, turn, bloom=False):
+    """A lily pad from above, with its notch, and sometimes a lotus."""
+    a, b = math.radians(turn - 13), math.radians(turn + 13)
+    g = (f'<g transform="translate({f(x)} {f(y)})"><circle cx="5" cy="8" r="{r0}" fill="#0B2530" opacity=".2"/><path d="M0 0L{f(r0 * math.cos(b))} {f(r0 * math.sin(b))}A{r0} {r0} 0 1 1 {f(r0 * math.cos(a))} {f(r0 * math.sin(a))}Z" fill="{p["lily"]}"/>')
+    g += "".join(f'<path d="M0 0L{f(r0 * .82 * math.cos(math.radians(turn + k)))} {f(r0 * .82 * math.sin(math.radians(turn + k)))}" stroke="{p["leaf2"]}" stroke-width="2" stroke-linecap="round" opacity=".75"/>' for k in range(50, 340, 48))
+    if bloom:
+        for n, rr, c in ((9, .62, "petal"), (7, .42, "petal2")):
+            for k in range(n):
+                g += f'<path d="M0 0C{f(-r0 * .17)} {f(-r0 * rr * .5)} {f(-r0 * .1)} {f(-r0 * rr * .85)} 0 {f(-r0 * rr)}C{f(r0 * .1)} {f(-r0 * rr * .85)} {f(r0 * .17)} {f(-r0 * rr * .5)} 0 0Z" transform="rotate({f(360 / n * k + n)})" fill="{p[c]}"/>'
+        g += f'<circle r="{f(r0 * .13)}" fill="#F7D98B"/>'
+    return g + "</g>"
+
+
+def pond(t, night, narrow):
+    """Looking straight down into a koi pond: one koi for every public repository, coloured by its main language."""
+    p, repos = pal(night), t["repos"]                               # [language, ...], most recently pushed first
+    tally = {}
+    for lang in repos:
+        tally[lang] = tally.get(lang, 0) + 1
+    known = sorted((k for k in tally if k in KOI), key=lambda k: -tally[k])
+    rest = sum(n for k, n in tally.items() if k not in KOI)
+    alt = f"{len(repos)} public projects, drawn as koi in a pond and coloured by main language: " + ", ".join(f"{k} {tally[k]}" for k in known) + (f", other {rest}" if rest else "") + "."
+    W, H, top, foot, s = (600, 0, 178, 0, .72) if narrow else (1200, 700, 150, 128, .82)
+    if narrow:
+        foot = 62 + 42 * math.ceil((len(known) + bool(rest)) / 2)
+        H = 744 + foot
+    doc = Doc(W, H, alt)
+    a, b = ("#5FA5A8", "#2B6B77") if not night else ("#1F4460", "#0E2036")
+    doc.add(f'<rect width="{W}" height="{H}" fill="{doc.gradient([(0, a, 1), (1, b, 1)])}"/>')
+    r = random.Random(4)
+    for _ in range(9 if narrow else 14):                           # stones on the bottom
+        x, y, w = r.uniform(0, W), r.uniform(top, H - foot), r.uniform(34, 84)
+        doc.add(f'<ellipse cx="{f(x)}" cy="{f(y)}" rx="{f(w)}" ry="{f(w * r.uniform(.6, .8))}" transform="rotate({f(r.uniform(-30, 30))} {f(x)} {f(y)})" fill="{b}" opacity=".22"/>')
+    doc.anim("ring", "0%{transform:scale(.2);opacity:.8}100%{transform:scale(1);opacity:0}", "transform-box:fill-box;transform-origin:center;animation:$ 9s ease-out infinite")
+    doc.anim("wag", "from{transform:rotate(-13deg)}to{transform:rotate(13deg)}", "transform-origin:-36px 0;animation:$ 1.1s ease-in-out infinite alternate")
+    doc.anim("fin", "from{transform:scaleY(.8)}to{transform:scaleY(1.05)}", "transform-origin:0 0;animation:$ 1.7s ease-in-out infinite alternate")
+
+    # spread the koi on a loose grid; each one swims its own slow oval
+    n = len(repos)
+    area_h = H - top - foot
+    cols = max(1, round(math.sqrt(n * W / area_h * .72)))
+    rows = math.ceil(n / cols)
+    cells = [(c, q) for q in range(rows) for c in range(cols)][:n]
+    r.shuffle(cells)
+    k = s * min(1, math.sqrt(30 / max(n, 1)))
+    for i, lang in enumerate(repos):
+        c, q = cells[i]
+        cx = (c + .5 + (.22 if q % 2 else -.22)) * W / cols + r.uniform(-8, 8)
+        cy = top + (q + .5) * area_h / rows + r.uniform(-8, 8)
+        rx, ry, turn = r.uniform(34, 74) * (.8 if narrow else 1), r.uniform(18, 34), r.choice((0, 1))
+        cx = max(rx + 64, min(W - rx - 64, cx))
+        dur, phase = r.uniform(26, 46), r.random()
+        body, patch = KOI.get(lang, ("#C9D3D6", "#8FA3AA"))
+        ang = phase * 2 * math.pi * (1 if turn else -1)
+        x, y = cx + rx * math.cos(ang), cy + ry * math.sin(ang)
+        head = math.degrees(math.atan2(ry * math.cos(ang) * (1 if turn else -1), -rx * math.sin(ang) * (1 if turn else -1)))
+        oval = f"M{f(cx + rx)} {f(cy)}A{f(rx)} {f(ry)} 0 1 {turn} {f(cx - rx)} {f(cy)}A{f(rx)} {f(ry)} 0 1 {turn} {f(cx + rx)} {f(cy)}"
+        size = k * r.uniform(.86, 1.1)
+        doc.add(f'<g data-still="translate({f(x)} {f(y)}) rotate({f(head)})"><animateMotion dur="{dur:.0f}s" begin="-{dur * phase:.1f}s" repeatCount="indefinite" rotate="auto" path="{oval}"/>'
+                f'<g transform="scale({size:.2f})"><ellipse cx="-8" cy="0" rx="50" ry="15" fill="#0B2530" opacity=".16" transform="translate(4 9)"/>{koi(body, patch, i)}</g></g>')
+
+    for x, y, d in (((.2, .33, 0), (.74, .52, 3), (.4, .66, 6)) if narrow else ((.3, .42, 0), (.66, .62, 3), (.86, .34, 6))):
+        doc.add(f'<circle class="ring" style="animation-delay:-{d}s" cx="{f(x * W)}" cy="{f(y * H)}" r="58" stroke="{p["glint"]}" stroke-width="2.4" opacity=".35"/>')
+    doc.anim("drift", "from{transform:translate(-4px,3px)}to{transform:translate(5px,-3px)}", "animation:$ 10s ease-in-out infinite alternate")
+    pads = (((556, 60, 74, 150, 0), (470, 24, 46, 60, 0), (588, 160, 40, 200, 0), (20, 690, 58, 330, 1), (580, 560, 44, 170, 0)) if narrow else
+            ((1130, 58, 92, 150, 1), (1012, 30, 56, 70, 0), (1180, 190, 52, 210, 0), (26, 470, 66, 330, 0), (4, 366, 40, 20, 0), (640, 8, 44, 100, 0), (1176, 520, 58, 180, 1)))
+    for i, (x, y, r0, turn, bloom) in enumerate(pads):
+        doc.add(f'<g class="drift" style="animation-delay:-{i * 3}s">{pad(p, x, y, r0, turn, bloom)}</g>')
+
+    ink, tx = "#FFFFFF" if not night else p["ink"], 36 if narrow else 58
+    doc.add(doc.text(f"{n} public projects", tx, 78, 46, "title", ink), doc.text("One koi for each, coloured by language", tx, 118, 26, "body", ink))
+    # key
+    items = [(KOI[k], f"{k} {tally[k]}") for k in known] + ([(("#C9D3D6", "#8FA3AA"), f"Other {rest}")] if rest else [])
+    size = 25
+    doc.add(f'<path d="M0 {H - foot + 18}H{W}V{H}H0Z" fill="{mix(b, "#071A22", .45)}" opacity=".5"/>')
+    if narrow:
+        for i, (c, label) in enumerate(items):
+            x, y = 76 + (i % 2) * 280, H - foot + 58 + (i // 2) * 42
+            doc.add(f'<g transform="translate({x} {y - 9}) scale(.38)">{koi(*c, 3)}</g>', doc.text(label, x + 32, y, size, "bold", ink))
+    else:
+        widths = [measure(label, size, "bold") + 58 for _, label in items]
+        lines, cur, w = [], [], 0
+        for it, wd in zip(items, widths):
+            if cur and w + wd + 26 > W - 2 * tx:
+                lines.append(cur)
+                cur, w = [], 0
+            cur.append((it, wd))
+            w += wd + 26
+        lines.append(cur)
+        for q, line in enumerate(lines):
+            x, y = tx, H - foot + (78 if len(lines) == 1 else 62) + q * 42
+            for (c, label), wd in line:
+                doc.add(f'<g transform="translate({f(x + 24)} {y - 9}) scale(.38)">{koi(*c, 3)}</g>', doc.text(label, x + 56, y, size, "bold", ink))
+                x += wd + 26
+    return doc
+
+
+# ------------------------------------------------------------------------------------------- visitors' lanterns
+def guests(names, night, narrow):
+    """The latest visitors, each as a named lantern on the water."""
+    p, total = pal(night), len(names)
+    most = 6 if narrow else 10
+    shown = names[-most:][::-1]
+    said = (f"{total} {'visitor has' if total == 1 else 'visitors have'} left one so far" if total else "Yours could be the very first")
+    alt = "Leave a lantern on the lake with your GitHub name on it. " + (f"{said}: {', '.join(shown)}." if shown else said + ".")
+    per = 2 if narrow else 5
+    rows = max(1, math.ceil(len(shown) / per))
+    W, hz = (600, 290) if narrow else (1200, 262)
+    H = hz + 214 + (rows - 1) * 126
+    doc = Doc(W, H, alt)
+    lake(doc, p, night, hz, (W * .82, hz - (74 if narrow else 84), 34), (90, 66, 42, 20), 190, seed=9, quiet=[(0, hz + 40, W, H)])
+    tx = W / 2
+    doc.add(doc.text("Leave a lantern", tx, 84 if narrow else 88, 54 if narrow else 60, "title", p["ink"], "middle"), doc.text(said, tx, 126 if narrow else 134, 26, "body", p["ink"], "middle"))
+    bob(doc, "bob", 3.2, 1.6, 3.4)
+    if not shown:
+        doc.add(lantern(p, tx, hz + 112, 1.6, 0), doc.text("Your name here", tx, hz + 172, 26, "bold", p["ink"], "middle"))
+    for i, name in enumerate(shown):
+        q, c = divmod(i, per)
+        inrow = min(per, len(shown) - q * per)
+        x = tx + (c - (inrow - 1) / 2) * (W / per * (.9 if not narrow else .92))
+        y = hz + 112 + q * 126
+        label = name if len(name) <= 15 else name[:14] + "..."
+        doc.add(lantern(p, x, y, 1.35, i * 1.3), doc.text(label, x, y + 52, 23, "bold", p["ink"] if night or q < 1 else "#FFFFFF", "middle"))
     return doc
 
 
@@ -670,7 +872,7 @@ ART = {"athena": art_athena, "fisherman": art_fisherman, "policy": art_policy, "
 
 def button(label, night, narrow=False):
     p = pal(night)
-    W, H = 148, 52
+    W, H = max(148, round(measure(label, 20, "bold") + 64)), 52
     doc = Doc(W, H, label, radius=0)
     doc.add(f'<path d="{ellipse_pebble(W / 2, H / 2, W - 6, H - 4, len(label))}" fill="{p["hills"][3] if not night else p["chip"]}"/>')
     doc.add(doc.text(label, W / 2, H / 2 + 7, 20, "bold", "#FFFFFF" if not night else p["ink"], "middle"))

@@ -1,0 +1,50 @@
+# A visitor opens an issue titled "Leave a lantern", and a lantern with their name joins the lake on the profile.
+# Nothing from the issue is passed to a shell; scripts/guest.py uses only the account name, after checking it.
+name: lantern
+
+on:
+  issues:
+    types: [opened]
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: lantern
+
+jobs:
+  light:
+    if: github.event.issue.title == 'Leave a lantern' && github.event.issue.user.type == 'User'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      # Start again from the newest main if the daily refresh pushed at the same moment.
+      - name: Light the lantern
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for attempt in 1 2 3; do
+            git fetch -q origin main && git reset -q --hard origin/main
+            python3 scripts/guest.py collect
+            python3 scripts/build.py
+            git add -A README.md assets scripts/guests.json
+            git diff --cached --quiet && exit 0
+            git commit -q -m "Light a visitor's lantern"
+            git push -q origin HEAD:main && exit 0
+            sleep 5
+          done
+          exit 1
+
+      - name: Say thank you
+        run: python3 scripts/guest.py thank

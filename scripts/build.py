@@ -7,7 +7,9 @@
 import json
 import os
 import sys
+import urllib.parse
 
+import guest
 import scenes
 import telemetry
 from svg import ROOT, esc
@@ -54,6 +56,11 @@ def main():
     year = picture("year", lambda n, s: scenes.year(t, n, s), home)
     cards = "\n".join(picture(f'work-{p["art"]}', lambda n, s, p=p: scenes.card(p, n), p["code"] or p["live"], 398, False) for p in d["projects"])
     stack = picture("stack", lambda n, s: scenes.stack(d, n, s), repos)
+    pond = picture("pond", lambda n, s: scenes.pond(t, n, s), repos)
+    names = [g[0] for g in json.loads((ROOT / "scripts" / "guests.json").read_text(encoding="utf-8"))]
+    leave = f'{home}/{d["handle"]}/issues/new?' + urllib.parse.urlencode({"title": guest.TITLE, "body": d["lantern_note"]})
+    lake = picture("guests", lambda n, s: scenes.guests(names, n, s), leave)
+    leave_button = picture("link-lantern", lambda n, s: scenes.button("Leave a lantern", n), leave, scenes.button("Leave a lantern", False).w, False)
     closing = picture("closing", lambda n, s: scenes.farewell(d, n, s), links["Email"])
 
     def title(name, text, link=repos):
@@ -98,6 +105,10 @@ def main():
 
 </details>
 
+<br>
+
+<p align="center">{pond}</p>
+
 {title("stack", "What I build with")}
 
 <p align="center">{stack}</p>
@@ -105,6 +116,12 @@ def main():
 {title("questions", "Open questions")}
 
 {questions}
+
+<br>
+
+<p align="center">{lake}</p>
+
+<p align="center">{leave_button}</p>
 
 <br>
 

@@ -107,7 +107,9 @@ class Doc:
         # .fx marks moving extras (falling leaves) that only make sense in motion, so the still leaves them out.
         css = ".fx{display:none}" if still else css + "@media (prefers-reduced-motion:reduce){*{animation:none!important}.fx{display:none}}"
         if still:
-            body = re.sub(r"<animateMotion\b.*?</animateMotion>|<animate\b[^>]*/>", "", body, flags=re.S)
+            body = re.sub(r"<animate(?:Motion|Transform)?\b[^>]*/>", "", body)
+        # data-still holds the resting place of something that swims along a path
+        body = body.replace('data-still="', 'transform="') if still else re.sub(r' data-still="[^"]*"', "", body)
         r = self.radius
         return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {self.w} {self.h}" width="{self.w}" height="{self.h}" '
                 f'role="img" aria-label="{esc(self.alt)}" fill="none"><title>{esc(self.alt)}</title><style>{css}</style>'
