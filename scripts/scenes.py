@@ -397,8 +397,8 @@ def stones(d, night, narrow):
     rows = d["stack"]
     alt = "Tools I build with. " + " ".join(f"{k}: {', '.join(v)}." for k, v in rows)
     if narrow:
-        W, sh, gap, size, lab, inner = 600, 146, 140, 27, 23, 440
-        widths = [500, 528, 516, 556, 576]
+        W, sh, gap, size, lab, inner = 600, 146, 140, 27, 23, 492
+        widths = [562, 520, 534, 560, 580]
     else:
         W, sh, gap, size, lab, inner = 1200, 112, 106, 28, 23, 1100
         widths = [940, 820, 960, 1010, 1080]
