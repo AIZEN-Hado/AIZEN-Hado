@@ -30,80 +30,91 @@
   ],
   "projects": [
     {
-      "repo": "Fisherman",
+      "name": "AthenaAero",
+      "line": "Tracks a drone in 3D by fusing LiDAR, radar and camera",
+      "art": "athena",
+      "code": "https://github.com/AIZEN-Hado/AthenaAero",
+      "live": "https://athenaaero.fizzmoth.dev",
+      "about": "Three sensors with different clocks and rates become one 3D track per drone, updated whenever any of them reports. Results are scored on held-out recordings against survey-grade Leica ground truth.",
+      "why": "On the Mavic3 recording, three-sensor fusion covers 83.9% of scans within 2 m, against 43.1% for LiDAR alone. The README publishes the failures next to the wins, including the flight where the same settings broke down."
+    },
+    {
       "name": "Fisherman",
       "line": "CI for LLM agents, gated by statistics instead of vibes",
       "art": "fisherman",
-      "about": "A regression harness for LLM agents. Every run is traced with OpenTelemetry and stored in SQLite; cases are checked by deterministic rules and an LLM judge; multi-turn rollouts run against simulated users with hidden goals, including adversarial personas fishing for the system prompt; a GitHub Action replays baseline against candidate and blocks the merge on a significant regression.",
-      "why": "The verdict rests on McNemar's exact test alone, with the paired-bootstrap interval reported only as effect size, because gating on both would push the real false-block rate above α. The judges are tested too: scored against a human-labelled golden set (accuracy, Cohen's κ) before they are allowed to gate."
+      "code": "https://github.com/AIZEN-Hado/Fisherman",
+      "live": "https://fisherman.fizzmoth.dev/",
+      "about": "Replays your eval suite on the old and new version of an agent, then lets McNemar's exact test decide whether anything really got worse. Every run is traced with OpenTelemetry and stored in SQLite.",
+      "why": "In the retail benchmark it blocked a refund tool that reported success without writing to the ledger (p = 0.00098), and let an unchanged rerun pass."
     },
     {
-      "repo": "SEMIgit",
-      "name": "SemiGit",
-      "line": "Semantic commits from AST-level diffs, local-first",
-      "art": "semigit",
-      "about": "A local-first VS Code extension that diffs code at the syntax-tree level as you work, scores whether a feature-sized milestone has been reached, and drafts a Conventional Commit from what actually changed. A Turborepo monorepo: a typed IPC contract, a local JSON-RPC service on SQLite, and a React 19 webview.",
-      "why": "Fully offline by default, with a heuristic engine and no API keys. OpenAI, Anthropic, Gemini, DeepSeek or Ollama, and precise tree-sitter parsing, slot in behind clean interfaces, and keys stay in the OS keychain."
+      "name": "PolicyPilot",
+      "line": "Claim review where every value cites the page it came from",
+      "art": "policy",
+      "code": "https://github.com/AIZEN-Hado/policyPilotAI",
+      "live": "https://policypilot.fizzmoth.dev/demo#review",
+      "about": "Reads policy IDs, dates and benefit limits from insurance PDFs and links each value to its exact document, page and position. It works on synthetic claims only.",
+      "why": "When two documents disagree, it flags the conflict and leaves the field open instead of guessing. The reviewer decides."
     },
     {
-      "repo": "pseudoCV",
-      "name": "pseudoCV",
-      "line": "A Claude plugin that fits your resume to a job, on one page",
-      "art": "pseudocv",
-      "about": "A Claude plugin and skill that reads a job description, checks your public repositories, and writes an ATS-ready one-page LaTeX resume from your real work, with an opt-in target resume and gap report that show what to build next.",
-      "why": "It compiles the LaTeX and measures how full the page is, trimming or enriching until it fills exactly one page, without ever shrinking fonts or margins. It refuses to invent jobs, dates, grades or numbers."
-    },
-    {
-      "repo": "CLASSLYAI",
-      "name": "ClasslyAI",
-      "line": "An AI-native learning platform and course marketplace",
-      "art": "classly",
-      "about": "A learning management system and course marketplace for students, instructors and admins: course publishing, quizzes and analytics, Google sign-in, Stripe checkout with coupons and invoices, and AI tools for notes, quiz generation and answer checking.",
-      "why": "The AI layer is provider-agnostic: one interface over OpenAI, Gemini and Anthropic written against their raw HTTP APIs, with no SDKs. Scanned or photographed answers are read with Tesseract OCR before an LLM grades them."
-    }
-  ],
-  "also": [
-    {
-      "name": "Offline UPI Mesh",
-      "repo": "Offline_upi",
-      "note": "RSA and AES-GCM payments relayed over a gossip mesh, with idempotent settlement"
-    },
-    {
-      "name": "SentnelOps",
-      "repo": "SentnelOps_Assignment",
-      "note": "anomaly detection with rules plus an Isolation Forest"
-    },
-    {
-      "name": "InterviewIQ",
-      "repo": "3.interviewIQ",
-      "note": "an AI interview platform"
-    }
-  ],
-  "live_demos": [
-    {
-      "name": "Fisherman",
-      "url": "https://fisherman.fizzmoth.dev/"
+      "name": "Clearback",
+      "line": "Shows the exact cashback before you pay, then pays it on time",
+      "art": "clearback",
+      "code": "https://github.com/AIZEN-Hado/ClearBack",
+      "live": "https://clearback.fizzmoth.dev",
+      "about": "Replaces \"up to 10% cashback\" at checkout with the real rupee amount for this cart, customer and card. The amount is locked, reserved from the budget and paid back through Razorpay by a deadline.",
+      "why": "If the deadline passes, a late bonus is added with no support ticket. Money is integer paise everywhere, and a refund is never sent without checking what was already sent."
     },
     {
       "name": "Everything",
-      "url": "https://everything.fizzmoth.dev/"
+      "line": "Review AI-made changes, save versions, bring any of them back",
+      "art": "everything",
+      "code": null,
+      "live": "https://everything.fizzmoth.dev/",
+      "about": "A local workspace for code that AI tools help write. Save named versions of a project, compare two copies of a file, and restore an older one into a new folder while your current work stays open.",
+      "why": "It runs in a browser on your own machine, with an optional Claude Code mod and a VS Code extension. It is a development preview."
     },
     {
-      "name": "PolicyPilot AI (sign-in)",
-      "url": "https://policypilot.fizzmoth.dev/"
-    },
-    {
-      "name": "InterviewIQ",
-      "url": "https://interviewiq-vm8j.onrender.com/"
-    },
-    {
-      "name": "ClasslyAI",
-      "url": "https://classlyai-1.onrender.com/"
+      "name": "Everyskill",
+      "line": "17 guides and 101 checks for coding agents, in one plugin",
+      "art": "everyskill",
+      "code": "https://github.com/AIZEN-Hado/EverySkill",
+      "live": null,
+      "about": "One plugin in place of a pile of skills. It gives a coding agent only the guide the current task needs, for planning, front end, debugging, security and more.",
+      "why": "The checks run on your computer after each edit, read only the lines that changed, and stay silent when those are clean. It works with Claude Code, Codex, Cursor and others."
     }
   ],
   "stack": [
     [
-      "AI and ML",
+      "Interfaces",
+      [
+        "React",
+        "Next.js",
+        "React Native"
+      ]
+    ],
+    [
+      "Services",
+      [
+        "FastAPI",
+        "Express",
+        "Spring Boot",
+        "Convex",
+        "Cloudflare Workers"
+      ]
+    ],
+    [
+      "Data",
+      [
+        "PostgreSQL",
+        "Redis",
+        "MongoDB",
+        "SQLite",
+        "Supabase"
+      ]
+    ],
+    [
+      "Models",
       [
         "PyTorch",
         "Transformers",
@@ -114,6 +125,18 @@
       ]
     ],
     [
+      "Operations",
+      [
+        "Docker",
+        "GitHub Actions",
+        "OpenTelemetry",
+        "pytest",
+        "uv",
+        "Turborepo",
+        "RunPod GPUs"
+      ]
+    ],
+    [
       "Languages",
       [
         "Python",
@@ -121,39 +144,6 @@
         "JavaScript",
         "Java",
         "SQL"
-      ]
-    ],
-    [
-      "Frameworks",
-      [
-        "FastAPI",
-        "Next.js",
-        "React",
-        "Spring Boot",
-        "Express",
-        "React Native"
-      ]
-    ],
-    [
-      "Infrastructure",
-      [
-        "PostgreSQL",
-        "Redis",
-        "MongoDB",
-        "SQLite",
-        "Docker",
-        "RunPod GPUs"
-      ]
-    ],
-    [
-      "Tooling",
-      [
-        "OpenTelemetry",
-        "GitHub Actions",
-        "uv",
-        "Turborepo",
-        "pytest",
-        "Supabase"
       ]
     ]
   ],
@@ -179,5 +169,23 @@
       "answer": "Weighted milestone scoring over AST diffs."
     }
   ],
-  "closing": "Open to AI engineering roles and research collaborations."
+  "closing": "Open to AI engineering roles and research collaborations.",
+  "more": [
+    [
+      "THROUGH",
+      "THROUGH"
+    ],
+    [
+      "Gurukul OS",
+      "Gurukul-OS"
+    ],
+    [
+      "LazyForm",
+      "LazyForm"
+    ],
+    [
+      "Offline UPI Mesh",
+      "Offline_upi"
+    ]
+  ]
 }

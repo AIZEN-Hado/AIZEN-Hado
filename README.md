@@ -13,78 +13,70 @@ Right now that means LoRA fine-tuning infrastructure for open-weight models, a s
 
 One rule holds for every project here: *if a number was not measured, it is not shown.*
 
-<br>
+<p align="center"><a href="https://github.com/AIZEN-Hado"><picture><source media="(prefers-reduced-motion: reduce) and (max-width: 1011px) and (prefers-color-scheme: dark)" srcset="assets/year-night-narrow-still.svg"><source media="(prefers-reduced-motion: reduce) and (max-width: 1011px)" srcset="assets/year-day-narrow-still.svg"><source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="assets/year-night-still.svg"><source media="(prefers-reduced-motion: reduce)" srcset="assets/year-day-still.svg"><source media="(max-width: 1011px) and (prefers-color-scheme: dark)" srcset="assets/year-night-narrow.svg"><source media="(max-width: 1011px)" srcset="assets/year-day-narrow.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/year-night.svg"><img src="assets/year-day.svg" width="100%" alt="462 contributions in the past year, across 44 days. Busiest month: November, with 220. Longest streak: 6 days in a row. Drawn as a mountain range beside a lake, one mountain a month."></picture></a></p>
 
-### My past year
-
-<p align="center"><a href="https://github.com/AIZEN-Hado?tab=overview"><picture><source media="(prefers-reduced-motion: reduce) and (max-width: 1011px) and (prefers-color-scheme: dark)" srcset="assets/year-night-narrow-still.svg"><source media="(prefers-reduced-motion: reduce) and (max-width: 1011px)" srcset="assets/year-day-narrow-still.svg"><source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="assets/year-night-still.svg"><source media="(prefers-reduced-motion: reduce)" srcset="assets/year-day-still.svg"><source media="(max-width: 1011px) and (prefers-color-scheme: dark)" srcset="assets/year-night-narrow.svg"><source media="(max-width: 1011px)" srcset="assets/year-day-narrow.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/year-night.svg"><img src="assets/year-day.svg" width="100%" alt="462 contributions in the past year, on 44 days, with a longest run of 6 days in a row. Calendar from 21 December 2025 to 24 December 2026."></picture></a></p>
-
-<br>
-
-### Selected work
+<h3><a href="https://github.com/AIZEN-Hado?tab=repositories"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/title-work-night.svg"><img src="assets/title-work-day.svg" width="223" alt="Selected work"></picture></a></h3>
 
 <p align="center">
+<a href="https://github.com/AIZEN-Hado/AthenaAero"><picture><source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="assets/work-athena-night-still.svg"><source media="(prefers-reduced-motion: reduce)" srcset="assets/work-athena-day-still.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/work-athena-night.svg"><img src="assets/work-athena-day.svg" width="398" alt="AthenaAero: Tracks a drone in 3D by fusing LiDAR, radar and camera."></picture></a>
 <a href="https://github.com/AIZEN-Hado/Fisherman"><picture><source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="assets/work-fisherman-night-still.svg"><source media="(prefers-reduced-motion: reduce)" srcset="assets/work-fisherman-day-still.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/work-fisherman-night.svg"><img src="assets/work-fisherman-day.svg" width="398" alt="Fisherman: CI for LLM agents, gated by statistics instead of vibes."></picture></a>
-<a href="https://github.com/AIZEN-Hado/SEMIgit"><picture><source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="assets/work-semigit-night-still.svg"><source media="(prefers-reduced-motion: reduce)" srcset="assets/work-semigit-day-still.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/work-semigit-night.svg"><img src="assets/work-semigit-day.svg" width="398" alt="SemiGit: Semantic commits from AST-level diffs, local-first."></picture></a>
-<a href="https://github.com/AIZEN-Hado/pseudoCV"><picture><source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="assets/work-pseudocv-night-still.svg"><source media="(prefers-reduced-motion: reduce)" srcset="assets/work-pseudocv-day-still.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/work-pseudocv-night.svg"><img src="assets/work-pseudocv-day.svg" width="398" alt="pseudoCV: A Claude plugin that fits your resume to a job, on one page."></picture></a>
-<a href="https://github.com/AIZEN-Hado/CLASSLYAI"><picture><source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="assets/work-classly-night-still.svg"><source media="(prefers-reduced-motion: reduce)" srcset="assets/work-classly-day-still.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/work-classly-night.svg"><img src="assets/work-classly-day.svg" width="398" alt="ClasslyAI: An AI-native learning platform and course marketplace."></picture></a>
+<a href="https://github.com/AIZEN-Hado/policyPilotAI"><picture><source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="assets/work-policy-night-still.svg"><source media="(prefers-reduced-motion: reduce)" srcset="assets/work-policy-day-still.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/work-policy-night.svg"><img src="assets/work-policy-day.svg" width="398" alt="PolicyPilot: Claim review where every value cites the page it came from."></picture></a>
+<a href="https://github.com/AIZEN-Hado/ClearBack"><picture><source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="assets/work-clearback-night-still.svg"><source media="(prefers-reduced-motion: reduce)" srcset="assets/work-clearback-day-still.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/work-clearback-night.svg"><img src="assets/work-clearback-day.svg" width="398" alt="Clearback: Shows the exact cashback before you pay, then pays it on time."></picture></a>
+<a href="https://everything.fizzmoth.dev/"><picture><source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="assets/work-everything-night-still.svg"><source media="(prefers-reduced-motion: reduce)" srcset="assets/work-everything-day-still.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/work-everything-night.svg"><img src="assets/work-everything-day.svg" width="398" alt="Everything: Review AI-made changes, save versions, bring any of them back."></picture></a>
+<a href="https://github.com/AIZEN-Hado/EverySkill"><picture><source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="assets/work-everyskill-night-still.svg"><source media="(prefers-reduced-motion: reduce)" srcset="assets/work-everyskill-day-still.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/work-everyskill-night.svg"><img src="assets/work-everyskill-day.svg" width="398" alt="Everyskill: 17 guides and 101 checks for coding agents, in one plugin."></picture></a>
 </p>
+
+**Try them live:** [AthenaAero](https://athenaaero.fizzmoth.dev), [Fisherman](https://fisherman.fizzmoth.dev/), [PolicyPilot](https://policypilot.fizzmoth.dev/demo#review), [Clearback](https://clearback.fizzmoth.dev), [Everything](https://everything.fizzmoth.dev/)
+
+**More on GitHub:** [THROUGH](https://github.com/AIZEN-Hado/THROUGH), [Gurukul OS](https://github.com/AIZEN-Hado/Gurukul-OS), [LazyForm](https://github.com/AIZEN-Hado/LazyForm), [Offline UPI Mesh](https://github.com/AIZEN-Hado/Offline_upi)
 
 <details>
 <summary><b>How each one works</b></summary>
 <br>
 
-**[Fisherman](https://github.com/AIZEN-Hado/Fisherman)**
+**AthenaAero** (<a href="https://athenaaero.fizzmoth.dev">live demo</a> and <a href="https://github.com/AIZEN-Hado/AthenaAero">code</a>)
 
-A regression harness for LLM agents. Every run is traced with OpenTelemetry and stored in SQLite; cases are checked by deterministic rules and an LLM judge; multi-turn rollouts run against simulated users with hidden goals, including adversarial personas fishing for the system prompt; a GitHub Action replays baseline against candidate and blocks the merge on a significant regression.
+Three sensors with different clocks and rates become one 3D track per drone, updated whenever any of them reports. Results are scored on held-out recordings against survey-grade Leica ground truth.
 
-The verdict rests on McNemar's exact test alone, with the paired-bootstrap interval reported only as effect size, because gating on both would push the real false-block rate above α. The judges are tested too: scored against a human-labelled golden set (accuracy, Cohen's κ) before they are allowed to gate.
+On the Mavic3 recording, three-sensor fusion covers 83.9% of scans within 2 m, against 43.1% for LiDAR alone. The README publishes the failures next to the wins, including the flight where the same settings broke down.
 
-**[SemiGit](https://github.com/AIZEN-Hado/SEMIgit)**
+**Fisherman** (<a href="https://fisherman.fizzmoth.dev/">live demo</a> and <a href="https://github.com/AIZEN-Hado/Fisherman">code</a>)
 
-A local-first VS Code extension that diffs code at the syntax-tree level as you work, scores whether a feature-sized milestone has been reached, and drafts a Conventional Commit from what actually changed. A Turborepo monorepo: a typed IPC contract, a local JSON-RPC service on SQLite, and a React 19 webview.
+Replays your eval suite on the old and new version of an agent, then lets McNemar's exact test decide whether anything really got worse. Every run is traced with OpenTelemetry and stored in SQLite.
 
-Fully offline by default, with a heuristic engine and no API keys. OpenAI, Anthropic, Gemini, DeepSeek or Ollama, and precise tree-sitter parsing, slot in behind clean interfaces, and keys stay in the OS keychain.
+In the retail benchmark it blocked a refund tool that reported success without writing to the ledger (p = 0.00098), and let an unchanged rerun pass.
 
-**[pseudoCV](https://github.com/AIZEN-Hado/pseudoCV)**
+**PolicyPilot** (<a href="https://policypilot.fizzmoth.dev/demo#review">live demo</a> and <a href="https://github.com/AIZEN-Hado/policyPilotAI">code</a>)
 
-A Claude plugin and skill that reads a job description, checks your public repositories, and writes an ATS-ready one-page LaTeX resume from your real work, with an opt-in target resume and gap report that show what to build next.
+Reads policy IDs, dates and benefit limits from insurance PDFs and links each value to its exact document, page and position. It works on synthetic claims only.
 
-It compiles the LaTeX and measures how full the page is, trimming or enriching until it fills exactly one page, without ever shrinking fonts or margins. It refuses to invent jobs, dates, grades or numbers.
+When two documents disagree, it flags the conflict and leaves the field open instead of guessing. The reviewer decides.
 
-**[ClasslyAI](https://github.com/AIZEN-Hado/CLASSLYAI)**
+**Clearback** (<a href="https://clearback.fizzmoth.dev">live demo</a> and <a href="https://github.com/AIZEN-Hado/ClearBack">code</a>)
 
-A learning management system and course marketplace for students, instructors and admins: course publishing, quizzes and analytics, Google sign-in, Stripe checkout with coupons and invoices, and AI tools for notes, quiz generation and answer checking.
+Replaces "up to 10% cashback" at checkout with the real rupee amount for this cart, customer and card. The amount is locked, reserved from the budget and paid back through Razorpay by a deadline.
 
-The AI layer is provider-agnostic: one interface over OpenAI, Gemini and Anthropic written against their raw HTTP APIs, with no SDKs. Scanned or photographed answers are read with Tesseract OCR before an LLM grades them.
+If the deadline passes, a late bonus is added with no support ticket. Money is integer paise everywhere, and a refund is never sent without checking what was already sent.
+
+**Everything** (<a href="https://everything.fizzmoth.dev/">live demo</a>)
+
+A local workspace for code that AI tools help write. Save named versions of a project, compare two copies of a file, and restore an older one into a new folder while your current work stays open.
+
+It runs in a browser on your own machine, with an optional Claude Code mod and a VS Code extension. It is a development preview.
+
+**Everyskill** (<a href="https://github.com/AIZEN-Hado/EverySkill">code</a>)
+
+One plugin in place of a pile of skills. It gives a coding agent only the guide the current task needs, for planning, front end, debugging, security and more.
+
+The checks run on your computer after each edit, read only the lines that changed, and stay silent when those are clean. It works with Claude Code, Codex, Cursor and others.
 
 </details>
 
-<br>
+<h3><a href="https://github.com/AIZEN-Hado?tab=repositories"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/title-stack-night.svg"><img src="assets/title-stack-day.svg" width="277" alt="What I build with"></picture></a></h3>
 
-**Also on the shore**
+<p align="center"><a href="https://github.com/AIZEN-Hado?tab=repositories"><picture><source media="(prefers-reduced-motion: reduce) and (max-width: 1011px) and (prefers-color-scheme: dark)" srcset="assets/stack-night-narrow-still.svg"><source media="(prefers-reduced-motion: reduce) and (max-width: 1011px)" srcset="assets/stack-day-narrow-still.svg"><source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="assets/stack-night-still.svg"><source media="(prefers-reduced-motion: reduce)" srcset="assets/stack-day-still.svg"><source media="(max-width: 1011px) and (prefers-color-scheme: dark)" srcset="assets/stack-night-narrow.svg"><source media="(max-width: 1011px)" srcset="assets/stack-day-narrow.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/stack-night.svg"><img src="assets/stack-day.svg" width="100%" alt="What I build with, from the surface down. Interfaces: React, Next.js, React Native. Services: FastAPI, Express, Spring Boot, Convex, Cloudflare Workers. Data: PostgreSQL, Redis, MongoDB, SQLite, Supabase. Models: PyTorch, Transformers, PEFT / LoRA, TRL, LiteLLM, scikit-learn. Operations: Docker, GitHub Actions, OpenTelemetry, pytest, uv, Turborepo, RunPod GPUs. Languages: Python, TypeScript, JavaScript, Java, SQL."></picture></a></p>
 
-- [Offline UPI Mesh](https://github.com/AIZEN-Hado/Offline_upi): RSA and AES-GCM payments relayed over a gossip mesh, with idempotent settlement
-- [SentnelOps](https://github.com/AIZEN-Hado/SentnelOps_Assignment): anomaly detection with rules plus an Isolation Forest
-- [InterviewIQ](https://github.com/AIZEN-Hado/3.interviewIQ): an AI interview platform
-
-**Try them live**
-
-- [Fisherman](https://fisherman.fizzmoth.dev/)
-- [Everything](https://everything.fizzmoth.dev/)
-- [PolicyPilot AI (sign-in)](https://policypilot.fizzmoth.dev/)
-- [InterviewIQ](https://interviewiq-vm8j.onrender.com/)
-- [ClasslyAI](https://classlyai-1.onrender.com/)
-
-<br>
-
-### What I build with
-
-<p align="center"><a href="https://github.com/AIZEN-Hado?tab=repositories"><picture><source media="(prefers-reduced-motion: reduce) and (max-width: 1011px) and (prefers-color-scheme: dark)" srcset="assets/stack-night-narrow-still.svg"><source media="(prefers-reduced-motion: reduce) and (max-width: 1011px)" srcset="assets/stack-day-narrow-still.svg"><source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="assets/stack-night-still.svg"><source media="(prefers-reduced-motion: reduce)" srcset="assets/stack-day-still.svg"><source media="(max-width: 1011px) and (prefers-color-scheme: dark)" srcset="assets/stack-night-narrow.svg"><source media="(max-width: 1011px)" srcset="assets/stack-day-narrow.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/stack-night.svg"><img src="assets/stack-day.svg" width="100%" alt="Tools I build with. AI and ML: PyTorch, Transformers, PEFT / LoRA, TRL, LiteLLM, scikit-learn. Languages: Python, TypeScript, JavaScript, Java, SQL. Frameworks: FastAPI, Next.js, React, Spring Boot, Express, React Native. Infrastructure: PostgreSQL, Redis, MongoDB, SQLite, Docker, RunPod GPUs. Tooling: OpenTelemetry, GitHub Actions, uv, Turborepo, pytest, Supabase."></picture></a></p>
-
-<br>
-
-### Questions I keep coming back to
+<h3><a href="https://github.com/AIZEN-Hado?tab=repositories"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/title-questions-night.svg"><img src="assets/title-questions-day.svg" width="246" alt="Open questions"></picture></a></h3>
 
 <details>
 <summary><b>Regression, or noise?</b></summary>

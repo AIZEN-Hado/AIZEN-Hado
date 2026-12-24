@@ -4,6 +4,7 @@
 Nothing is estimated. The total is the same number GitHub shows on the profile; private repositories are
 counted by GitHub inside it and are never named here. Standard library only.
 """
+import datetime
 import json
 import urllib.request
 
@@ -35,4 +36,12 @@ def load():
         run = run + 1 if n else 0
         best = max(best, run)
     data["summary"] = {"total": data["total"], "active": sum(1 for d in data["days"] if d[1]), "streak": best}
+    months = {}
+    for iso, n, _ in data["days"]:
+        first = datetime.date.fromisoformat(iso).replace(day=1)
+        months[first] = months.get(first, 0) + n
+    months = sorted(months.items())
+    if len(months) > 12 and not months[0][1]:                       # a few empty days of the same month last year
+        months = months[1:]
+    data["months"] = months
     return data

@@ -66,7 +66,7 @@ def curve(pts, closed=False):
 
 class Doc:
     def __init__(self, w, h, alt, radius=28):
-        self.w, self.h, self.alt, self.radius = w, h, alt, radius
+        self.w, self.h, self.alt, self.radius, self.mirror = w, h, alt, radius, []
         self.body, self.defs, self.css, self.glyphs, self.n = [], [], {}, {}, 0
 
     def add(self, *parts):
