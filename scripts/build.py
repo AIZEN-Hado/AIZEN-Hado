@@ -47,17 +47,25 @@ def main():
         old.unlink()
 
     home = f'https://github.com/{d["handle"]}'
-    portfolio = d["links"][0]["url"]
-    hero = picture("hero", lambda n, s: scenes.hero(d, n, s), portfolio)
-    buttons = "\n".join(picture(f'link-{b["label"].lower()}', lambda n, s, b=b: scenes.button(b["label"], n), b["url"], 148, False) for b in d["links"])
-    year = picture("year", lambda n, s: scenes.year(t, n, s), f"{home}?tab=overview")
-    cards = "\n".join(picture(f'work-{p["art"]}', lambda n, s, p=p: scenes.card(p, n), f'{home}/{p["repo"]}', 398, False) for p in d["projects"])
-    stack = picture("stack", lambda n, s: scenes.stones(d, n, s), f"{home}?tab=repositories")
-    closing = picture("closing", lambda n, s: scenes.farewell(d, n, s), d["links"][2]["url"])
+    repos = f"{home}?tab=repositories"
+    links = {b["label"]: b["url"] for b in d["links"]}
+    hero = picture("hero", lambda n, s: scenes.hero(d, n, s), links["Portfolio"])
+    buttons = "\n".join(picture(f'link-{k.lower()}', lambda n, s, k=k: scenes.button(k, n), url, 148, False) for k, url in links.items())
+    year = picture("year", lambda n, s: scenes.year(t, n, s), home)
+    cards = "\n".join(picture(f'work-{p["art"]}', lambda n, s, p=p: scenes.card(p, n), p["code"] or p["live"], 398, False) for p in d["projects"])
+    stack = picture("stack", lambda n, s: scenes.stack(d, n, s), repos)
+    closing = picture("closing", lambda n, s: scenes.farewell(d, n, s), links["Email"])
 
-    details = "\n\n".join(f'**[{p["name"]}]({home}/{p["repo"]})**\n\n{p["about"]}\n\n{p["why"]}' for p in d["projects"])
-    also = "\n".join(f'- [{a["name"]}]({home}/{a["repo"]}): {a["note"]}' for a in d["also"])
-    demos = "\n".join(f'- [{x["name"]}]({x["url"]})' for x in d["live_demos"])
+    def title(name, text, link=repos):
+        width = round(scenes.heading(text, False).w * .74)
+        return "<h3>" + picture(f"title-{name}", lambda n, s: scenes.heading(text, n), link, width, False) + "</h3>"
+
+    def project(p):
+        where = " and ".join(f'<a href="{esc(u)}">{w}</a>' for u, w in ((p["live"], "live demo"), (p["code"], "code")) if u)
+        return f'**{p["name"]}** ({where})\n\n{p["about"]}\n\n{p["why"]}'
+    details = "\n\n".join(project(p) for p in d["projects"])
+    demos = ", ".join(f'[{p["name"]}]({p["live"]})' for p in d["projects"] if p["live"])
+    more = ", ".join(f"[{name}]({home}/{repo})" for name, repo in d["more"])
     questions = "\n\n".join(f'<details>\n<summary><b>{esc(q["title"])}</b></summary>\n<br>\n\n{q["body"]}\n\n**Working answer:** {q["answer"]}\n\n</details>'
                             for q in d["questions"])
     intro = "\n\n".join(d["intro"])
@@ -70,19 +78,17 @@ def main():
 
 {intro}
 
-<br>
-
-### My past year
-
 <p align="center">{year}</p>
 
-<br>
-
-### Selected work
+{title("work", "Selected work")}
 
 <p align="center">
 {cards}
 </p>
+
+**Try them live:** {demos}
+
+**More on GitHub:** {more}
 
 <details>
 <summary><b>How each one works</b></summary>
@@ -92,25 +98,11 @@ def main():
 
 </details>
 
-<br>
-
-**Also on the shore**
-
-{also}
-
-**Try them live**
-
-{demos}
-
-<br>
-
-### What I build with
+{title("stack", "What I build with")}
 
 <p align="center">{stack}</p>
 
-<br>
-
-### Questions I keep coming back to
+{title("questions", "Open questions")}
 
 {questions}
 
