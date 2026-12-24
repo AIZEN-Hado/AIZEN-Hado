@@ -281,7 +281,7 @@ def farewell(d, night, narrow):
     if narrow:
         doc = Doc(600, 560, d["closing"])
         hz = 330
-        lake(doc, p, night, hz, (140, 226, 40), (96, 72, 46, 22), 210, seed=6)
+        lake(doc, p, night, hz, (116, 262, 34), (96, 72, 46, 22), 210, seed=6)
         lines, size, x, y = balanced(d["closing"], 41, "title", 520), 41, 300, 78
         rowboat(doc, p, night, 390, 420, .7, False)
         lotus(doc, p, 120, 500, .95)
